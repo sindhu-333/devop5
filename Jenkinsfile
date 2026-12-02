@@ -1,14 +1,14 @@
 pipeline {
  agent any
  environment {
- DOCKER_IMAGE = 'nehapmca/exp5repo'
+ DOCKER_IMAGE = 'sindhubhat03/demobook'
  DOCKER_CREDENTIALS = 'dockerhub_credentials'
  }
  stages {
  stage('Checkout') {
  steps {
  git branch: 'main',
- url: 'https://github.com/nehhaaa58/exp5.3.git'
+ url: 'https://github.com/sindhu-333/devop5.git'
  }
  }
  stage('Build Application') {
@@ -31,8 +31,7 @@ pipeline {
  passwordVariable: 'DOCKER_PASS'
  )
  ]) {
- bat 'docker login -u %DOCKER_USER% -p
-%DOCKER_PASS%'
+ bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
  bat 'docker push %DOCKER_IMAGE%:latest'
  bat 'docker logout'
  }
