@@ -2,7 +2,7 @@ pipeline {
  agent any
  environment {
  DOCKER_IMAGE = 'sindhubhat03/demobook'
- DOCKER_CREDENTIALS = 'dockerhub_credentials'
+ DOCKER_CREDENTIALS = 'dockerhub_credential'
  }
  stages {
  stage('Checkout') {
@@ -26,7 +26,7 @@ pipeline {
  steps {
  withCredentials([
  usernamePassword(
- credentialsId: 'dockerhub_credentials',
+ credentialsId: 'dockerhub_credential',
  usernameVariable: 'DOCKER_USER',
  passwordVariable: 'DOCKER_PASS'
  )
